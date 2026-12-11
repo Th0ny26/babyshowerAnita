@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Shower - Neithan Elian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-cream: #FBF6EE;
+      --card-white: #FFFFFF;
+      --text-dark: #1E2530;
+      --text-muted: #525B68;
+      --accent-terracotta: #C67358;
+      --accent-gold: #8E7652;
+      --btn-confirm: #1E2530;
+      --btn-decline: #8E7652;
+      --border-soft: #EFE6D8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #EAE3D5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .invitation-card {
+      background-color: var(--bg-cream);
+      width: 100%;
+      max-width: 640px;
+      min-height: 100vh;
+      padding: 36px 24px 48px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .illustration-placeholder {
+      width: 220px;
+      height: 220px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .illustration-placeholder img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .subtitle-top {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .parents {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .message {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 320px;
+      margin-bottom: 16px;
+    }
+
+    .baby-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--accent-terracotta);
+      line-height: 1.1;
+    }
+
+    .baby-lastname {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .info-box {
+      background-color: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      width: 100%;
+      padding: 14px 18px;
+      text-align: left;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .info-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--accent-terracotta);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .info-subvalue {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .rsvp-buttons {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 14px;
+      margin-bottom: 12px;
+    }
+
+    .rsvp-buttons.hidden {
+      display: none;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-confirm {
+      background-color: var(--btn-confirm);
+      color: #FFFFFF;
+    }
+
+    .btn-decline {
+      background-color: transparent;
+      color: var(--text-dark);
+      border: 1.5px solid var(--text-dark);
+    }
+
+    .btn-location {
+      flex: initial;
+      width: auto;
+      background-color: var(--card-white);
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
+      padding: 10px 20px;
+      font-size: 13.5px;
+      margin-top: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 37, 48, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card-white);
+      padding: 24px;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .modal-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .modal-content p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #D5CEC2;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent-terracotta);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .status-msg {
+      background-color: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      width: 100%;
+      padding: 12px 16px;
+      margin-top: 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #2E7D32;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitation-card">
+    <div class="illustration-placeholder">
+      <img src="winnie.png" alt="Winnie Pooh" onerror="this.style.display='none'">
+    </div>
+
+    <div class="subtitle-top">UNA DULCE ESPERA &bull; UNA GRAN ALEGRÍA</div>
+    <h1>Baby shower</h1>
+    <div class="parents">Alain Torres Cortez &amp; Anita Quesquén Gutiérrez</div>
+
+    <p class="message">
+      Con mucha ilusión queremos celebrar contigo la próxima llegada de nuestro pequeño
+    </p>
+
+    <div class="baby-name">Neithan Elian</div>
+    <div class="baby-lastname">Torres Quesquén</div>
+
+    <div class="info-box">
+      <div class="info-label">FECHA</div>
+      <div class="info-value">Domingo 20 de diciembre de 2026</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">HORA</div>
+      <div class="info-value">4:30 p. m.</div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">LUGAR</div>
+      <div class="info-value">Calle Juda 319, Urb. Miraflores, 1.ª etapa</div>
+      <div class="info-subvalue">Frente a la Residencial Leguía</div>
+    </div>
+
+    <div id="rsvpButtons" class="rsvp-buttons">
+      <button type="button" class="btn btn-confirm" onclick="openModal('SI')">
+        ✓ Confirmo
+      </button>
+      <button type="button" class="btn btn-decline" onclick="openModal('NO')">
+        ✕ No confirmo
+      </button>
+    </div>
+
+    <div id="statusMessage" class="status-msg"></div>
+
+    <a href="https://www.google.com/maps/search/?api=1&query=Calle+Juda+319+Urb+Miraflores+Chiclayo" target="_blank" rel="noopener" class="btn btn-location">
+      📍 Ver ubicación
+    </a>
+  </main>
+
+  <div id="rsvpModal" class="modal-overlay">
+    <div class="modal-content">
+      <h3 id="modalTitle">Confirmar asistencia</h3>
+      <p id="modalSubtitle">Por favor, escribe tu nombre completo:</p>
+      <input type="text" id="guestName" class="modal-input" placeholder="Ej. María Pérez" required>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-decline" onclick="closeModal()">Cancelar</button>
+        <button type="button" class="btn btn-confirm" id="submitBtn" onclick="submitRSVP()">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe2od4lvG1ENlssQZuVBwyEdN7GvgQeURqDPCY-gHpH_sAmzQ/formResponse";
+    const ENTRY_PERSONA_ASISTENCIA = "entry.1034504482";
+    const STORAGE_KEY = "babyshower_neithan_rsvp_v2";
+
+    let selectedCode = ""; // "SI" o "NO"
+
+    function showConfirmedState(valorConcatenado) {
+      document.getElementById("rsvpButtons").classList.add("hidden");
+      const statusMsg = document.getElementById("statusMessage");
+      statusMsg.style.display = "block";
+      statusMsg.textContent = `¡Gracias! Respuesta registrada: ${valorConcatenado}`;
+    }
+
+    const savedRsvp = localStorage.getItem(STORAGE_KEY);
+    if (savedRsvp) {
+      try {
+        const parsed = JSON.parse(savedRsvp);
+        if (parsed.concatenado) {
+          showConfirmedState(parsed.concatenado);
+        }
+      } catch (_) {}
+    }
+
+    function openModal(code) {
+      selectedCode = code;
+      document.getElementById("modalTitle").textContent =
+        code === "SI" ? "¡Qué alegría contar contigo!" : "Lamentamos que no puedas ir";
+      document.getElementById("rsvpModal").classList.add("active");
+      document.getElementById("guestName").focus();
+    }
+
+    function closeModal() {
+      document.getElementById("rsvpModal").classList.remove("active");
+    }
+
+    async function submitRSVP() {
+      const nameInput = document.getElementById("guestName");
+      const rawName = nameInput.value.trim();
+
+      if (!rawName) {
+        alert("Por favor ingresa tu nombre.");
+        return;
+      }
+
+      // Limpia espacios extras y concatena NOMBRE_SI o NOMBRE_NO en mayúsculas
+      const nombreLimpio = rawName.replace(/\s+/g, " ").toUpperCase();
+      const valorConcatenado = `${nombreLimpio}_${selectedCode}`;
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      const formData = new FormData();
+      formData.append(ENTRY_PERSONA_ASISTENCIA, valorConcatenado);
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ concatenado: valorConcatenado }));
+        closeModal();
+        nameInput.value = "";
+        showConfirmedState(valorConcatenado);
+      } catch (error) {
+        alert("Hubo un error al enviar. Intenta nuevamente.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar";
+      }
+    }
+  </script>
+
+</body>
+</html>
